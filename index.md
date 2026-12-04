@@ -1366,6 +1366,21 @@ title: Chat with us
                     BOT_CONFIG[selectedBot].name +
                     " messaging runtime is ready."
                 );
+        
+                /*
+                 * Set hidden pre-chat fields for Agentforce only.
+                 */
+                if (selectedBot === "agentforce") {
+                    embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({
+                        "Access_Token": "0be0046d-efae-4bea-acf6-461546b19a67",
+                        "Origin_Page": window.location.href,
+                        "Session_Token": "0be0046d-efae-4bea-acf6-461546b19a67"
+                    });
+        
+                    console.log(
+                        "Agentforce hidden pre-chat fields set."
+                    );
+                }
             },
             {
                 once: true
