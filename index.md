@@ -404,4 +404,1148 @@ title: Chat with us
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;
-   
+    cursor: pointer;
+  }
+
+  #back-to-options.visible {
+    display: block;
+  }
+
+  /*
+   * ACCESSIBILITY
+   */
+  #custom-chat-launcher:focus-visible,
+  #chat-choice-close:focus-visible,
+  .chat-option:focus-visible,
+  #back-to-options:focus-visible {
+    outline: 3px solid var(--bge-teal);
+    outline-offset: 3px;
+  }
+
+  /*
+   * MOBILE
+   */
+  @media (max-width: 600px) {
+    #custom-chat-launcher {
+      right: 18px;
+      bottom: 18px;
+    }
+
+    #chat-choice-panel,
+    #chat-loading-panel {
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      border-right: 0;
+      border-bottom: 0;
+      border-left: 0;
+      border-radius: 20px 20px 0 0;
+    }
+  }
+</style>
+
+<!-- INITIAL CUSTOM LAUNCHER -->
+<button
+  id="custom-chat-launcher"
+  type="button"
+  aria-label="Chat with us"
+  title="Chat with us"
+>
+  <span id="custom-chat-launcher-inner">
+    <img
+      src="https://assets-us-01.kc-usercontent.com/7dd6b71d-d672-0004-6a4d-7043e1d0db33/f0a833dc-280f-4efb-a218-1433b989f8e8/speech%201.png"
+      alt=""
+      aria-hidden="true"
+    >
+  </span>
+</button>
+
+<!-- CHOICE PANEL -->
+<section
+  id="chat-choice-panel"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="chat-choice-title"
+>
+  <div
+    class="chat-top-handle"
+    aria-hidden="true"
+  ></div>
+
+  <div id="chat-choice-header">
+    <div id="chat-heading-content">
+      <h2 id="chat-choice-title">
+        Chat with us
+      </h2>
+      <p>
+        Choose what you need help with
+      </p>
+    </div>
+
+    <button
+      id="chat-choice-close"
+      type="button"
+      aria-label="Close chat options"
+      title="Close"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M7 7l10 10"></path>
+        <path d="M17 7L7 17"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="chat-divider"
+    aria-hidden="true"
+  ></div>
+
+  <div id="chat-options">
+
+    <!-- AGENTFORCE -->
+    <button
+      class="chat-option"
+      type="button"
+      data-bot="agentforce"
+    >
+      <span
+        class="chat-option-icon-shell"
+        aria-hidden="true"
+      >
+        <span class="chat-option-icon-inner">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M13.1 2L6.6 12.2H11L9.9 22L17.4 10.4H13L13.1 2Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </span>
+      </span>
+
+      <span class="chat-option-copy">
+        <strong>
+          Explore plans &amp; switch
+        </strong>
+        <span>
+          New or existing customer?<br>
+          Compare plans, renew or check<br>
+          your contract
+        </span>
+      </span>
+
+      <span
+        class="chat-option-chevron"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M9 6l6 6-6 6"></path>
+        </svg>
+      </span>
+    </button>
+
+    <!-- EINSTEIN -->
+    <button
+      class="chat-option"
+      type="button"
+      data-bot="einstein"
+    >
+      <span
+        class="chat-option-icon-shell"
+        aria-hidden="true"
+      >
+        <span class="chat-option-icon-inner">
+          <svg viewBox="0 0 24 24">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect
+                x="5"
+                y="7"
+                width="14"
+                height="11"
+                rx="2"
+              ></rect>
+              <path d="M12 4v3"></path>
+              <path d="M10 4h4"></path>
+              <path d="M8 18v2"></path>
+              <path d="M16 18v2"></path>
+              <circle
+                cx="9.5"
+                cy="11.5"
+                r="1"
+                fill="currentColor"
+                stroke="none"
+              ></circle>
+              <circle
+                cx="14.5"
+                cy="11.5"
+                r="1"
+                fill="currentColor"
+                stroke="none"
+              ></circle>
+              <path d="M9 15h6"></path>
+            </g>
+          </svg>
+        </span>
+      </span>
+
+      <span class="chat-option-copy">
+        <strong>
+          Help with my account
+        </strong>
+        <span>
+          Bills, payments, meter reads and<br>
+          more
+        </span>
+      </span>
+
+      <span
+        class="chat-option-chevron"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M9 6l6 6-6 6"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <p id="chat-choice-footnote">
+    To switch later, close the chat and choose again.
+  </p>
+</section>
+
+<!-- LOADING PANEL -->
+<section
+  id="chat-loading-panel"
+  aria-labelledby="loading-title"
+>
+  <div
+    class="chat-top-handle"
+    aria-hidden="true"
+  ></div>
+
+  <div id="loading-header">
+    <div
+      id="loading-icon-shell"
+      aria-hidden="true"
+    >
+      <div id="loading-icon-inner">
+
+        <svg
+          id="loading-agentforce-icon"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M13.1 2L6.6 12.2H11L9.9 22L17.4 10.4H13L13.1 2Z"
+            fill="currentColor"
+          ></path>
+        </svg>
+
+        <svg
+          id="loading-einstein-icon"
+          viewBox="0 0 24 24"
+          style="display:none"
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect
+              x="5"
+              y="7"
+              width="14"
+              height="11"
+              rx="2"
+            ></rect>
+            <path d="M12 4v3"></path>
+            <path d="M10 4h4"></path>
+            <path d="M8 18v2"></path>
+            <path d="M16 18v2"></path>
+            <circle
+              cx="9.5"
+              cy="11.5"
+              r="1"
+              fill="currentColor"
+              stroke="none"
+            ></circle>
+            <circle
+              cx="14.5"
+              cy="11.5"
+              r="1"
+              fill="currentColor"
+              stroke="none"
+            ></circle>
+            <path d="M9 15h6"></path>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div id="loading-title-copy">
+      <h2 id="loading-title">
+        Opening chat
+      </h2>
+      <p id="loading-subtitle">
+        Connecting to your assistant
+      </p>
+    </div>
+  </div>
+
+  <div id="loading-body">
+    <p id="loading-message">
+      Please wait while the conversation opens.
+    </p>
+
+    <div
+      id="loading-progress"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      id="chat-error-message"
+      role="alert"
+      aria-live="assertive"
+    ></div>
+
+    <button
+      id="back-to-options"
+      type="button"
+    >
+      Back to chat options
+    </button>
+  </div>
+</section>
+
+<script type="text/javascript">
+(function () {
+  "use strict";
+
+  /*
+   * SALESFORCE CONFIGURATION
+   */
+  var ORG_ID =
+    "00DRR00000V4G17";
+
+  var SCRT2_URL =
+    "https://bordgaisenergyeandu--afdev2.sandbox.my.salesforce-scrt.com";
+
+  var BOT_CONFIG = {
+    agentforce: {
+      name:
+        "Agentforce",
+      title:
+        "Explore plans & switch",
+      subtitle:
+        "Connecting to Agentforce",
+      deploymentName:
+        "MIAWPOC_Github",
+      siteURL:
+        "https://bordgaisenergyeandu--afdev2.sandbox.my.site.com/ESWMIAWPOCGithub1793617406174",
+      bootstrapURL:
+        "https://bordgaisenergyeandu--afdev2.sandbox.my.site.com/ESWMIAWPOCGithub1793617406174/assets/js/bootstrap.min.js"
+    },
+
+    einstein: {
+      name:
+        "Einstein",
+      title:
+        "Help with my account",
+      subtitle:
+        "Connecting to Virtual Assistant",
+      deploymentName:
+        "MIAWPOC_GithubEinstein",
+      siteURL:
+        "https://bordgaisenergyeandu--afdev2.sandbox.my.site.com/ESWMIAWPOCGithub1794841236383",
+      bootstrapURL:
+        "https://bordgaisenergyeandu--afdev2.sandbox.my.site.com/ESWMIAWPOCGithub1794841236383/assets/js/bootstrap.min.js"
+    }
+  };
+
+  /*
+   * DOM
+   */
+  var launcher =
+    document.getElementById(
+      "custom-chat-launcher"
+    );
+
+  var choicePanel =
+    document.getElementById(
+      "chat-choice-panel"
+    );
+
+  var choiceClose =
+    document.getElementById(
+      "chat-choice-close"
+    );
+
+  var chatOptions =
+    document.querySelectorAll(
+      ".chat-option"
+    );
+
+  var loadingPanel =
+    document.getElementById(
+      "chat-loading-panel"
+    );
+
+  var loadingTitle =
+    document.getElementById(
+      "loading-title"
+    );
+
+  var loadingSubtitle =
+    document.getElementById(
+      "loading-subtitle"
+    );
+
+  var loadingMessage =
+    document.getElementById(
+      "loading-message"
+    );
+
+  var loadingProgress =
+    document.getElementById(
+      "loading-progress"
+    );
+
+  var agentforceLoadingIcon =
+    document.getElementById(
+      "loading-agentforce-icon"
+    );
+
+  var einsteinLoadingIcon =
+    document.getElementById(
+      "loading-einstein-icon"
+    );
+
+  var errorMessage =
+    document.getElementById(
+      "chat-error-message"
+    );
+
+  var backButton =
+    document.getElementById(
+      "back-to-options"
+    );
+
+  /*
+   * STATE
+   */
+  var selectedBot = null;
+  var buttonCreated = false;
+  var launchRequested = false;
+  var launchStarted = false;
+  var initializationTimer = null;
+
+  /*
+   * AGENTFORCE AUTHENTICATION CONTEXT
+   *
+   * The token is no longer passed through
+   * hidden pre-chat fields.
+   *
+   * The OAM frontend can provide the token
+   * initially or update it mid-conversation.
+   *
+   * The context variable must exist in
+   * Agentforce Builder with API write access.
+   */
+  var agentforceReady = false;
+  var agentforceAuthToken = null;
+
+  var AGENTFORCE_TOKEN_VARIABLE =
+    "Access_Token";
+
+  /*
+   * SEND AUTH TOKEN TO AGENTFORCE
+   *
+   * Supported in Enhanced Web Chat v2.
+   *
+   * This updates the conversation context.
+   * It does not automatically authenticate
+   * the Salesforce messaging identity.
+   */
+  function sendAgentforceAuthToken() {
+    if (
+      selectedBot !== "agentforce" ||
+      !agentforceReady ||
+      !agentforceAuthToken
+    ) {
+      return Promise.resolve(false);
+    }
+
+    if (
+      !window.embeddedservice_bootstrap ||
+      !embeddedservice_bootstrap.utilAPI ||
+      typeof embeddedservice_bootstrap
+        .utilAPI
+        .setSessionContext !== "function"
+    ) {
+      console.warn(
+        "Agentforce setSessionContext API is unavailable. " +
+        "Confirm that Enhanced Web Chat v2 is enabled."
+      );
+
+      return Promise.resolve(false);
+    }
+
+    return embeddedservice_bootstrap
+      .utilAPI
+      .setSessionContext([
+        {
+          name: AGENTFORCE_TOKEN_VARIABLE,
+          value: {
+            valueType: "TextValue",
+            textValue: agentforceAuthToken
+          }
+        }
+      ])
+      .then(function () {
+        console.log(
+          "Agentforce authentication context updated."
+        );
+
+        return true;
+      })
+      .catch(function (error) {
+        console.error(
+          "Failed to update Agentforce authentication context:",
+          error
+        );
+
+        return false;
+      });
+  }
+
+  /*
+   * PUBLIC FUNCTION FOR OAM FRONTEND
+   *
+   * Example:
+   *
+   * window.updateAgentforceAuthToken(
+   *   tokenFromOAM
+   * );
+   *
+   * Can be called:
+   * 1. Before Agentforce becomes ready.
+   * 2. After Agentforce becomes ready.
+   * 3. During an active conversation.
+   *
+   * A token supplied before runtime readiness
+   * is held in memory and sent when ready.
+   */
+  window.updateAgentforceAuthToken =
+    function (token) {
+      if (
+        typeof token !== "string" ||
+        !token.trim()
+      ) {
+        console.warn(
+          "Agentforce authentication token must be a non-empty string."
+        );
+
+        return Promise.resolve(false);
+      }
+
+      agentforceAuthToken = token;
+
+      return sendAgentforceAuthToken();
+    };
+
+  /*
+   * URL HELPERS
+   */
+  function getSelectedBotFromURL() {
+    var parameters =
+      new URLSearchParams(
+        window.location.search
+      );
+
+    var botKey =
+      parameters.get("bot");
+
+    return BOT_CONFIG[botKey]
+      ? botKey
+      : null;
+  }
+
+  function getCleanURL() {
+    return (
+      window.location.origin +
+      window.location.pathname +
+      window.location.hash
+    );
+  }
+
+  function getBotURL(botKey) {
+    var url =
+      new URL(
+        window.location.href
+      );
+
+    url.search = "";
+    url.hash = "";
+
+    url.searchParams.set(
+      "bot",
+      botKey
+    );
+
+    return url.toString();
+  }
+
+  /*
+   * SELECTOR UI
+   */
+  function openChoicePanel() {
+    choicePanel.classList.add(
+      "is-open"
+    );
+
+    loadingPanel.classList.remove(
+      "is-open"
+    );
+
+    launcher.style.display =
+      "none";
+  }
+
+  function closeChoicePanel() {
+    choicePanel.classList.remove(
+      "is-open"
+    );
+
+    launcher.style.display =
+      "flex";
+
+    launcher.focus();
+  }
+
+  function disableOptions(disabled) {
+    Array.prototype.forEach.call(
+      chatOptions,
+      function (option) {
+        option.disabled =
+          disabled;
+      }
+    );
+  }
+
+  /*
+   * LOADING UI
+   */
+  function showLoadingPanel(botKey) {
+    var config =
+      BOT_CONFIG[botKey];
+
+    choicePanel.classList.remove(
+      "is-open"
+    );
+
+    loadingPanel.classList.add(
+      "is-open"
+    );
+
+    launcher.style.display =
+      "none";
+
+    loadingTitle.textContent =
+      config.title;
+
+    loadingSubtitle.textContent =
+      config.subtitle;
+
+    loadingMessage.textContent =
+      "Please wait while the conversation opens.";
+
+    loadingProgress.style.display =
+      "block";
+
+    errorMessage.classList.remove(
+      "visible"
+    );
+
+    errorMessage.textContent =
+      "";
+
+    backButton.classList.remove(
+      "visible"
+    );
+
+    if (botKey === "agentforce") {
+      agentforceLoadingIcon.style.display =
+        "block";
+
+      einsteinLoadingIcon.style.display =
+        "none";
+    } else {
+      agentforceLoadingIcon.style.display =
+        "none";
+
+      einsteinLoadingIcon.style.display =
+        "block";
+    }
+  }
+
+  function hideLoadingPanel() {
+    loadingPanel.classList.remove(
+      "is-open"
+    );
+  }
+
+  /*
+   * TIMER
+   */
+  function clearTimer() {
+    if (!initializationTimer) {
+      return;
+    }
+
+    window.clearTimeout(
+      initializationTimer
+    );
+
+    initializationTimer =
+      null;
+  }
+
+  /*
+   * ERROR UI
+   */
+  function showError(message) {
+    clearTimer();
+
+    showLoadingPanel(
+      selectedBot
+    );
+
+    loadingMessage.textContent =
+      "We could not open the chat.";
+
+    loadingProgress.style.display =
+      "none";
+
+    errorMessage.textContent =
+      message;
+
+    errorMessage.classList.add(
+      "visible"
+    );
+
+    backButton.classList.add(
+      "visible"
+    );
+  }
+
+  /*
+   * SELECT BOT
+   */
+  function selectBot(botKey) {
+    if (!BOT_CONFIG[botKey]) {
+      return;
+    }
+
+    /*
+     * Reload the same physical index page
+     * with only the selected ESD.
+     */
+    window.location.assign(
+      getBotURL(botKey)
+    );
+  }
+
+  /*
+   * LAUNCH CHAT
+   */
+  function launchChat() {
+    if (
+      !selectedBot ||
+      !buttonCreated
+    ) {
+      launchRequested =
+        true;
+
+      return;
+    }
+
+    if (launchStarted) {
+      return;
+    }
+
+    if (
+      !window.embeddedservice_bootstrap ||
+      !embeddedservice_bootstrap.utilAPI ||
+      typeof embeddedservice_bootstrap
+        .utilAPI
+        .launchChat !== "function"
+    ) {
+      showError(
+        "Salesforce loaded, but the Launch Chat API is unavailable."
+      );
+
+      return;
+    }
+
+    launchRequested =
+      false;
+
+    launchStarted =
+      true;
+
+    embeddedservice_bootstrap
+      .utilAPI
+      .launchChat()
+      .then(function () {
+        clearTimer();
+
+        hideLoadingPanel();
+
+        launcher.style.display =
+          "none";
+      })
+      .catch(function (error) {
+        launchStarted =
+          false;
+
+        showError(
+          error && error.message
+            ? error.message
+            : "Chat could not be opened."
+        );
+
+        console.error(
+          "Launch Chat failed:",
+          error
+        );
+      });
+  }
+
+  /*
+   * SALESFORCE EVENTS
+   */
+  function addSalesforceEvents() {
+
+    window.addEventListener(
+      "onEmbeddedMessagingReady",
+      function () {
+        console.log(
+          BOT_CONFIG[selectedBot].name +
+          " messaging runtime is ready."
+        );
+
+        /*
+         * AGENTFORCE ONLY
+         *
+         * Access_Token and Session_Token
+         * have been removed from hidden
+         * pre-chat fields.
+         *
+         * Origin_Page remains unchanged.
+         */
+        if (selectedBot === "agentforce") {
+          agentforceReady =
+            true;
+
+          embeddedservice_bootstrap
+            .prechatAPI
+            .setHiddenPrechatFields({
+              "Origin_Page": window.location.href
+            });
+
+          console.log(
+            "Agentforce Origin_Page hidden pre-chat field set."
+          );
+
+          /*
+           * Send any token already provided
+           * by the OAM frontend.
+           */
+          sendAgentforceAuthToken();
+        }
+      },
+      {
+        once: true
+      }
+    );
+
+    window.addEventListener(
+      "onEmbeddedMessagingButtonCreated",
+      function () {
+        buttonCreated =
+          true;
+
+        clearTimer();
+
+        if (launchRequested) {
+          launchChat();
+        }
+      },
+      {
+        once: true
+      }
+    );
+
+    window.addEventListener(
+      "onEmbeddedMessagingConversationOpened",
+      function () {
+        clearTimer();
+
+        hideLoadingPanel();
+
+        launcher.style.display =
+          "none";
+      }
+    );
+
+    window.addEventListener(
+      "onEmbeddedMessagingConversationClosed",
+      function () {
+        clearTimer();
+
+        /*
+         * Return to the same physical page
+         * without a selected bot.
+         */
+        window.location.replace(
+          getCleanURL()
+        );
+      }
+    );
+  }
+
+  /*
+   * INITIALIZE SELECTED DEPLOYMENT
+   */
+  function initializeDeployment() {
+    var config =
+      BOT_CONFIG[selectedBot];
+
+    try {
+      embeddedservice_bootstrap
+        .settings
+        .language =
+          "en_US";
+
+      /*
+       * Salesforce uses bottom,right order.
+       */
+      embeddedservice_bootstrap
+        .settings
+        .chatButtonPosition =
+          "24px,24px";
+
+      /*
+       * Keep native minimized controls available.
+       */
+      embeddedservice_bootstrap
+        .settings
+        .hideChatButtonOnLoad =
+          false;
+
+      embeddedservice_bootstrap.init(
+        ORG_ID,
+        config.deploymentName,
+        config.siteURL,
+        {
+          scrt2URL:
+            SCRT2_URL
+        }
+      );
+    } catch (error) {
+      launchRequested =
+        false;
+
+      showError(
+        error && error.message
+          ? error.message
+          : "Chat failed to initialize."
+      );
+
+      console.error(
+        "Chat initialization failed:",
+        error
+      );
+    }
+  }
+
+  /*
+   * LOAD SELECTED BOOTSTRAP
+   */
+  function loadSelectedDeployment() {
+    var config =
+      BOT_CONFIG[selectedBot];
+
+    launchRequested =
+      true;
+
+    showLoadingPanel(
+      selectedBot
+    );
+
+    addSalesforceEvents();
+
+    var script =
+      document.createElement(
+        "script"
+      );
+
+    script.type =
+      "text/javascript";
+
+    script.src =
+      config.bootstrapURL;
+
+    script.async =
+      true;
+
+    script.onload =
+      initializeDeployment;
+
+    script.onerror =
+      function () {
+        launchRequested =
+          false;
+
+        showError(
+          config.name +
+          " could not be loaded."
+        );
+      };
+
+    document.body.appendChild(
+      script
+    );
+
+    initializationTimer =
+      window.setTimeout(
+        function () {
+          if (!buttonCreated) {
+            launchRequested =
+              false;
+
+            showError(
+              config.name +
+              " did not become ready."
+            );
+          }
+        },
+        25000
+      );
+  }
+
+  /*
+   * USER EVENTS
+   */
+  launcher.addEventListener(
+    "click",
+    openChoicePanel
+  );
+
+  choiceClose.addEventListener(
+    "click",
+    closeChoicePanel
+  );
+
+  Array.prototype.forEach.call(
+    chatOptions,
+    function (option) {
+      option.addEventListener(
+        "click",
+        function () {
+          disableOptions(
+            true
+          );
+
+          selectBot(
+            option.getAttribute(
+              "data-bot"
+            )
+          );
+        }
+      );
+    }
+  );
+
+  backButton.addEventListener(
+    "click",
+    function () {
+      window.location.replace(
+        getCleanURL()
+      );
+    }
+  );
+
+  window.addEventListener(
+    "keydown",
+    function (event) {
+      if (
+        event.key === "Escape" &&
+        choicePanel
+          .classList
+          .contains("is-open")
+      ) {
+        closeChoicePanel();
+      }
+    }
+  );
+
+  /*
+   * NETWORK WARM-UP
+   */
+  function addPreconnect(url) {
+    var link =
+      document.createElement(
+        "link"
+      );
+
+    link.rel =
+      "preconnect";
+
+    link.href =
+      url;
+
+    link.crossOrigin =
+      "anonymous";
+
+    document.head.appendChild(
+      link
+    );
+  }
+
+  addPreconnect(
+    "https://bordgaisenergyeandu--afdev2.sandbox.my.site.com"
+  );
+
+  addPreconnect(
+    "https://bordgaisenergyeandu--afdev2.sandbox.my.salesforce-scrt.com"
+  );
+
+  /*
+   * PAGE START
+   */
+  selectedBot =
+    getSelectedBotFromURL();
+
+  if (selectedBot) {
+    launcher.style.display =
+      "none";
+
+    loadSelectedDeployment();
+  } else {
+    launcher.style.display =
+      "flex";
+  }
+})();
+</script>
+</div>
