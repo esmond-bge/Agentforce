@@ -865,7 +865,7 @@ title: Chat with us
   var agentforceAuthToken = null;
 
   var AGENTFORCE_TOKEN_VARIABLE =
-    "Access_Token";
+    "bge_Access_Token";
 
   /*
    * SEND AUTH TOKEN TO AGENTFORCE
